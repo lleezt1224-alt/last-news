@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>香港零售市場分析 - 表面回暖內部承壓</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Chart.js 圖表庫 -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Leaflet 地圖庫 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+</head>
+<body>
+    <!-- 背景動畫元素 -->
+    <div class="background-animation">
+        <div class="float-orb orb-1"></div>
+        <div class="float-orb orb-2"></div>
+        <div class="float-orb orb-3"></div>
+    </div>
+
+    <div class="container">
+        <!-- 標題區域 -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="main-title">香港零售市場分析</h1>
+                <p class="subtitle">表面回暖、內部承壓的分化態勢 | 2026年初數據報告</p>
+                <p class="date">2026年4月</p>
+            </div>
+        </header>
+
+        <!-- 主要內容區域 -->
+        <main class="content">
+            <!-- 第一段 -->
+            <section class="article-section">
+                <div class="section-intro">
+                    <p class="lead-paragraph">
+                        香港零售市場在2026年初呈現出明顯的「表面回暖、內部承壓」的分化態勢。最新統計數據顯示，今年2月本地零售銷售額已明顯回升，超越疫情期間低位水平，創階段性新高。然而，與銷售額同步上行的，並非市場整體活力，而是核心商業區商鋪空置率的持續攀升，形成顯著反差。
+                    </p>
+                </div>
+
+                <!-- 雙軸折線圖：訪港人數與零售業銷售價值指數按年變動百分率 -->
+            <div class="chart-container">
+                <h3>访港人数与零售业销售价值指数的月度变化（2025年1月—2026年2月）</h3>
+                <div style="position: relative; height: 480px; margin: 30px 0;">
+                    <canvas id="hkVisitorRetailChart"></canvas>
+                </div>
+                <div class="legend-info">
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #4D7EA8;"></div>
+                        <span class="legend-label">🟦 访港人数（百万人次，左轴）</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #2B1E3E;"></div>
+                        <span class="legend-label">🟪 零售业销售价值指数按年变动百分率（右轴）</span>
+                    </div>
+                </div>
+                <p class="chart-caption" style="margin-top: 1.2rem;">2025年1月至2026年2月，访港人数与零售业销售价值指数整体同步上升。</p>
+                <p class="chart-caption" style="color: #7f8c8d; font-size: 0.85rem;">数据来源：零售数据来自香港特别行政区政府统计处，访港人数数据来自香港旅游发展局。</p>
+            </div>
+            <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                const ctx = document.getElementById('hkVisitorRetailChart');
+                if (!ctx) return;
+                const months = [
+                    '2025年1月','2025年2月','2025年3月','2025年4月','2025年5月','2025年6月','2025年7月','2025年8月','2025年9月','2025年10月','2025年11月','2025年12月','2026年1月','2026年2月'
+                ];
+                const visitors = [4.74, 3.67, 3.82, 3.85, 4.08, 3.48, 4.39, 5.15, 3.29, 4.59, 4.19, 4.65, 4.81, 5.14];
+                const retailChange = [-3.1, -13.0, -3.5, -2.3, 2.4, 0.7, 1.8, 3.9, 6.0, 6.9, 6.5, 6.6, 5.5, 19.3];
+                new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: months,
+                        datasets: [
+                            {
+                                label: '访港人数（百万人次）',
+                                data: visitors,
+                                yAxisID: 'y',
+                                borderColor: '#4D7EA8',
+                                backgroundColor: '#4D7EA822',
+                                pointBackgroundColor: '#4D7EA8',
+                                pointBorderColor: '#fff',
+                                pointRadius: 5,
+                                pointHoverRadius: 7,
+                                borderWidth: 3,
+                                tension: 0.4,
+                                fill: false,
+                                order: 2
+                            },
+                            {
+                                label: '零售业销售价值指数按年变动百分率',
+                                data: retailChange,
+                                yAxisID: 'y1',
+                                borderColor: '#2B1E3E',
+                                backgroundColor: '#2B1E3E22',
+                                pointBackgroundColor: '#2B1E3E',
+                                pointBorderColor: '#fff',
+                                pointRadius: 5,
+                                pointHoverRadius: 7,
+                                borderWidth: 3,
+                                tension: 0.4,
+                                fill: false,
+                                order: 1
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: true,
+                                position: 'top',
+                                labels: {
+                                    usePointStyle: true,
+                                    font: { size: 13, weight: 'bold' },
+                                    color: '#2B1E3E',
+                                    padding: 20
+                                }
+                            },
+                            tooltip: {
+                                backgroundColor: 'rgba(43, 30, 62, 0.95)',
+                                titleFont: { size: 13, weight: 'bold' },
+                                bodyFont: { size: 12 },
+                                padding: 12,
+                                borderRadius: 6,
+                                displayColors: true,
+                                callbacks: {
+                                    label: function(context) {
+                                        if(context.datasetIndex === 0) {
+                                            return '访港人数: ' + context.parsed.y.toFixed(2) + ' 百万人次';
+                                        } else {
+                                            return '零售业销售价值指数按年变动: ' + context.parsed.y.toFixed(1) + '%';
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            x: {
+                                ticks: {
+                                    color: '#666',
+                                    font: { size: 11 }
+                                },
+                                grid: { display: false }
+                            },
+                            y: {
+                                type: 'linear',
+                                display: true,
+                                position: 'left',
+                                title: {
+                                    display: true,
+                                    text: '访港人数（百万人次）',
+                                    color: '#4D7EA8',
+                                    font: { weight: 'bold' }
+                                },
+                                ticks: {
+                                    color: '#4D7EA8',
+                                    font: { weight: 'bold' }
+                                },
+                                grid: {
+                                    color: '#e9ecef',
+                                    lineWidth: 0.5
+                                }
+                            },
+                            y1: {
+                                type: 'linear',
+                                display: true,
+                                position: 'right',
+                                title: {
+                                    display: true,
+                                    text: '零售业销售价值指数按年变动百分率（%）',
+                                    color: '#2B1E3E',
+                                    font: { weight: 'bold' }
+                                },
+                                ticks: {
+                                    color: '#2B1E3E',
+                                    font: { weight: 'bold' },
+                                    callback: function(value) { return value + '%'; }
+                                },
+                                grid: {
+                                    drawOnChartArea: false
+                                }
+                            }
+                        }
+                    }
+                });
+            });
+            </script>
+
+
+            <!-- 第二段 -->
+            <section class="article-section">
+                <h2 class="section-title">驅動因素分析</h2>
+                <p>
+                    從驅動因素來看，訪港旅客數量回升是零售額反彈的重要支撐之一。隨著通關恢復及旅遊活動逐步活躍，消費人流帶動整體交易規模擴大。但業內人士指出，這一增長更多體現在「總量恢復」，而非「盈利改善」，即消費回暖未能有效傳導至商戶經營質量。
+                </p>
+                <p>
+                    與此同時，市場另一端卻出現明顯收縮跡象。四大核心零售區——銅鑼灣、中環、尖沙咀及旺角——商鋪空置率持續上升，部分地段空置情況尤為突出，顯示商業承載力正在發生變化。
+                </p>
+
+               <div class="chart-container">
+                <h3>香港商鋪空置率熱力圖</h3>
+                 <p class="chart-caption">2025年Q3 各地區商鋪空置率分佈</p>
+                <div class="heatmap-content">
+                    <div id="map" class="heatmap-map"></div>
+                
+                    
+                    <div class="heatmap-legend">
+                        <div class="legend-title">空置率級別</div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #4D7EA8;"></div>
+                            <span class="legend-label">< 10% (低)</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #7B68A8;"></div>
+                            <span class="legend-label">10-12% (中)</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #553D7B;"></div>
+                            <span class="legend-label">12-15% (高)</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #2B1E3E;"></div>
+                            <span class="legend-label">> 15% (極高)</span>
+                        </div>
+                      </div>  
+                </div>
+            </div>
+
+
+            <!-- 第三段 -->
+            <section class="article-section">
+                <h2 class="section-title">成本端壓力</h2>
+                <p>
+                    造成這一「銷售升、空置增」現象的關鍵，在於成本端的持續擠壓。首先，核心商圈租金在需求恢復預期下重新上揚，部分鋪位租金已出現明顯回升趨勢。其次，勞動力市場收緊帶動人工成本上升，進一步壓縮零售商利潤空間。
+                </p>
+
+                <!-- 圖表3佔位符 -->
+                <div class="chart-placeholder">
+                    <div class="placeholder-icon">📈</div>
+                    <p class="placeholder-text">圖表3：四大核心區租金指數變化圖</p>
+                    <small>可使用折線圖或柱狀圖表示</small>
+                </div>
+
+                <!-- 圖表4佔位符 -->
+                <div class="chart-placeholder">
+                    <div class="placeholder-icon">💼</div>
+                    <p class="placeholder-text">圖表4：零售行業人工成本指數或工資中位數變化圖</p>
+                    <small>展示勞動力成本上升趨勢</small>
+                </div>
+            </section>
+
+            <!-- 第四段 -->
+            <section class="article-section">
+                <h2 class="section-title">市場現況與商戶困境</h2>
+                <p>
+                    在成本與收入錯配的背景下，不少商戶選擇縮減規模甚至退出市場。一名受訪服裝零售商表示，其原本在市區經營兩家門店，但在租金及人工成本持續上漲的壓力下，最終關閉其中一家，僅保留客流相對穩定的門店以降低風險。
+                </p>
+                <blockquote class="highlight-quote">
+                    「生意看起來好了，但實際利潤反而更薄。」
+                    <span class="quote-source">—— 受訪服裝零售商</span>
+                </blockquote>
+                <p>
+                    數據亦反映出類似趨勢：儘管整體銷售額回升，但結業店鋪數量同步增加，市場正在經歷一輪結構性調整，即由「擴張導向」轉向「成本控制與生存優先」。
+                </p>
+
+                <!-- 圖表5佔位符 -->
+                <div class="chart-placeholder">
+                    <div class="placeholder-icon">📊</div>
+                    <p class="placeholder-text">圖表5：結業店鋪數量與新開店數量對比圖</p>
+                    <small>使用柱狀圖展示兩者對比</small>
+                </div>
+            </section>
+
+            <!-- 第五段 - 結論 -->
+            <section class="article-section conclusion">
+                <h2 class="section-title">展望與結論</h2>
+                <p>
+                    分析認為，當前香港零售市場的復甦更多體現為「需求側回暖」，而非「供給側改善」。在租金及人工成本未見明顯回落之前，商戶經營壓力仍將持續，商鋪空置率短期內或維持高位。
+                </p>
+                <p class="conclusion-highlight">
+                    如何在消費回升與成本上行之間取得平衡，成為零售業下一階段復甦的關鍵。
+                </p>
+            </section>
+        </main>
+
+        <!-- 頁腳 -->
+        <footer class="footer">
+            <p>© 2026 數據新聞工作室 | 數據來源：香港統計處、港澳機場管理委員會、商業地產研究機構</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+  
+    <script>
+        // 等待DOM加載完成後初始化地圖
+        document.addEventListener('DOMContentLoaded', function() {
+            // 檢查地圖容器是否存在
+            if (document.getElementById('map')) {
+                // 初始化熱力圖
+                const map = L.map('map').setView([22.3193, 114.1694], 11);
+
+                // 添加底圖
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    attribution: '© OpenStreetMap contributors',
+                    maxZoom: 19
+                }).addTo(map);
+
+        // 香港各地區的地理座標和數據
+        const districts = [
+            {
+                name: '中環',
+                coords: [22.2855, 114.1586],
+                vacancy: 15.2,
+                shops: 212,
+                empty: 32
+            },
+            {
+                name: '尖沙咀',
+                coords: [22.2979, 114.1725],
+                vacancy: 12.5,
+                shops: 185,
+                empty: 23
+            },
+            {
+                name: '旺角',
+                coords: [22.3193, 114.1694],
+                vacancy: 9.9,
+                shops: 341,
+                empty: 34
+            },
+            {
+                name: '銅鑼灣',
+                coords: [22.2766, 114.1839],
+                vacancy: 13.2,
+                shops: 143,
+                empty: 19
+            },
+            {
+                name: '元朗',
+                coords: [22.4456, 114.0269],
+                vacancy: 10.1,
+                shops: 261,
+                empty: 26
+            },
+            {
+                name: '上水',
+                coords: [22.5051, 114.1080],
+                vacancy: 10.3,
+                shops: 88,
+                empty: 9
+            }
+        ];
+
+        // 根據空置率返回顏色
+        function getColor(vacancy) {
+            if (vacancy > 15) return '#2B1E3E';
+            if (vacancy > 12) return '#553D7B';
+            if (vacancy > 10) return '#7B68A8';
+            return '#4D7EA8';
+        }
+
+        // 添加圓形標記
+        districts.forEach(district => {
+            const color = getColor(district.vacancy);
+            const radius = 15 + (district.vacancy * 2);
+
+            const circle = L.circleMarker(district.coords, {
+                radius: radius,
+                fillColor: color,
+                color: '#fff',
+                weight: 2,
+                opacity: 1,
+                fillOpacity: 0.7
+            }).addTo(map);
+
+            const popupContent = `
+                <div style="font-family: Arial, sans-serif; width: 200px;">
+                    <h3 style="margin: 0 0 0.5rem 0; color: #2d5a3d; font-size: 1.1rem;">${district.name}</h3>
+                    <div style="background: #f8f9fa; padding: 0.8rem; border-radius: 4px;">
+                        <p style="margin: 0.3rem 0;"><strong>空置率:</strong> ${district.vacancy}%</p>
+                        <p style="margin: 0.3rem 0;"><strong>商舖數量:</strong> ${district.shops}</p>
+                        <p style="margin: 0.3rem 0;"><strong>空置數量:</strong> ${district.empty}</p>
+                    </div>
+                </div>
+            `;
+
+            circle.bindPopup(popupContent);
+
+            L.tooltip({
+                permanent: true,
+                direction: 'center',
+                className: 'district-label'
+            }).setContent(district.name)
+              .setLatLng(district.coords)
+              .addTo(map);
+        });
+
+        // 自定義標籤樣式
+        const style = document.createElement('style');
+        style.textContent = `
+            .district-label {
+                background: rgba(43, 30, 62, 0.95) !important;
+                color: white !important;
+                border: none !important;
+                border-radius: 4px !important;
+                padding: 4px 8px !important;
+                font-weight: 600 !important;
+                font-size: 12px !important;
+                white-space: nowrap !important;
+            }
+
+            .leaflet-popup-content-wrapper {
+                border-radius: 8px !important;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.2) !important;
+            }
+
+            .leaflet-popup-tip {
+                background: white !important;
+            }
+        `;
+        document.head.appendChild(style);
+      }
+    });
+    </script>
+</body>
+</html>
